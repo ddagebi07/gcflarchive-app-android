@@ -11,6 +11,10 @@ plugins {
 if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
 
 val gcflVersion = providers.gradleProperty("gcflVersion").get()
+// 배포 경로: "play"(기본, Play 스토어 AAB) 또는 "beta"(홈페이지 베타 APK: -PgcflDistribution=beta).
+// Play 정책상 스토어 앱은 Play 밖에서 스스로 업데이트를 받게 하면 안 돼서, 베타 페이지 업데이트 안내는 beta 빌드에서만 켜요.
+val gcflDistribution = providers.gradleProperty("gcflDistribution").getOrElse("play")
+require(gcflDistribution == "play" || gcflDistribution == "beta") { "gcflDistribution must be play or beta" }
 val gcflVersionCode = gcflVersion.split(".").map(String::toInt).let { (major, minor, patch) -> major * 10000 + minor * 100 + patch }
 
 val keystorePropertiesFile = rootProject.file("keystore.properties")
@@ -22,15 +26,16 @@ val keystoreProperties = Properties().apply {
 
 android {
     namespace = "kr.co.gcflarchive.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "kr.co.gcflarchive.app"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         // gradle.properties의 gcflVersion 하나만 바꾸면 돼요.
         versionName = gcflVersion
         versionCode = gcflVersionCode
+        buildConfigField("boolean", "BETA_UPDATES", (gcflDistribution == "beta").toString())
     }
 
     signingConfigs {

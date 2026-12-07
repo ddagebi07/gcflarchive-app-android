@@ -36,10 +36,12 @@ API(`/api/verify-login`, 특수 계정 `/api/login-custom-account`, 교사 `/api
 - 터미널에서 `./gradlew assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`
 - GitHub Actions(`.github/workflows/android.yml`)가 푸시마다 테스트·빌드·lint를 돌리고 디버그 APK를 아티팩트로 올립니다.
 
-요구 사항: JDK 17+, Android SDK 35. minSdk 26 (Android 8.0).
+요구 사항: JDK 17+, Android SDK 36 (compileSdk·targetSdk 36, AGP 8.11). minSdk 26 (Android 8.0).
 
-Play 스토어 배포용 릴리스 빌드는 서명 키(`keystore`)를 만든 뒤 `app/build.gradle.kts`에 `signingConfigs`를 추가해야 합니다.
-키 파일은 저장소에 커밋하지 마세요 (`.gitignore`에 포함됨).
+Play 스토어 출시: `store/PLAY_RELEASE.md` (업로드 키 `./scripts/make-upload-key.sh` → `./gradlew :app:bundleRelease`,
+스토어 등록정보·데이터 보안 답변). Play 빌드는 홈페이지 베타 업데이트 안내가 꺼져 있고,
+베타 APK는 `./gradlew :app:assembleRelease -PgcflDistribution=beta` 로 만들어요.
+키 파일과 `keystore.properties` 는 저장소에 커밋하지 마세요 (`.gitignore`에 포함됨).
 
 ## 구조
 

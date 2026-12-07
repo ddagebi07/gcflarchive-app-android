@@ -112,6 +112,9 @@ class SettingsFragment : Fragment() {
         binding.rowLogin.setOnClickListener { startActivity(LoginActivity.intent(requireContext())) }
         binding.rowLogout.setOnClickListener { logout() }
         binding.rowWebsite.setOnClickListener { Links.openExternal(requireContext(), android.net.Uri.parse(Config.BASE_URL)) }
+        binding.rowPrivacy.setOnClickListener { Links.openExternal(requireContext(), android.net.Uri.parse(Config.url("/privacy"))) }
+        // Play 스토어 계정 삭제 정책: 앱 안에서 삭제 요청으로 가는 길 (웹에서 로그인한 뒤 요청해요).
+        binding.rowDeleteAccount.setOnClickListener { Links.openExternal(requireContext(), android.net.Uri.parse(Config.url("/account-deletion"))) }
         binding.version.text = getString(R.string.version_label, BuildConfig.VERSION_NAME)
         render()
     }

@@ -31,7 +31,9 @@ data class Language(val code: String, val name: String)
 object I18n {
     const val DEFAULT = "ko"
 
-    private val settings: Settings by lazy { Settings() }
+    /** Unit tests put an in-memory store here (no device storage on the JVM). */
+    internal var store: Settings? = null
+    private val settings: Settings get() = store ?: Settings().also { store = it }
     private var strings: Map<String, String> = emptyMap()
     private var loaded = false
 

@@ -24,7 +24,7 @@ kotlin {
             api(libs.kotlinx.datetime)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.ksoup)
-            implementation(libs.multiplatform.settings.noarg)
+            api(libs.multiplatform.settings.noarg) // AppPrefs(settings = Settings()) 기본값을 student 에서도 써요
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
@@ -45,7 +45,7 @@ kotlin {
 
 android {
     namespace = "kr.co.gcflarchive.core"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig { minSdk = 26 }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

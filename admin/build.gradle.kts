@@ -18,12 +18,12 @@ val keystoreProperties = Properties().apply {
 
 android {
     namespace = "kr.co.gcflarchive.admin"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "kr.co.gcflarchive.admin"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         // gradle.properties의 gcflVersion 하나만 바꾸면 돼요.
         versionName = gcflVersion
         versionCode = gcflVersionCode

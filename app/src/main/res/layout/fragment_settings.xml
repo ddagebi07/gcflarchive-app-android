@@ -332,6 +332,38 @@
                 android:textAppearance="?attr/textAppearanceBodyLarge" />
         </LinearLayout>
 
+        <LinearLayout
+            android:id="@+id/rowPrivacy"
+            style="@style/Widget.Gcfl.SettingsRow">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_privacy"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/rowDeleteAccount"
+            style="@style/Widget.Gcfl.SettingsRow"
+            android:orientation="vertical"
+            android:gravity="center_vertical|start"
+            android:paddingVertical="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_delete_account"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_delete_account_desc"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="@color/text_secondary" />
+        </LinearLayout>
+
         <TextView
             android:id="@+id/version"
             android:layout_width="wrap_content"

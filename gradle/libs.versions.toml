@@ -2,7 +2,7 @@
 # The existing Android-only modules (app, admin) keep their inline versions.
 [versions]
 kotlin = "2.1.21"
-agp = "8.7.3"
+agp = "8.11.2"
 compose-multiplatform = "1.8.2"
 ktor = "3.1.3"
 coroutines = "1.10.2"

@@ -68,7 +68,7 @@ import kr.co.gcflarchive.student.ui.tr
 import kr.co.gcflarchive.student.ui.ThemeMode
 import kr.co.gcflarchive.core.prefs.AppPrefs
 
-const val APP_VERSION = "1.0.5"  // gradle.properties의 gcflVersion과 같게
+const val APP_VERSION = "1.0.28"  // gradle.properties의 gcflVersion과 같게
 
 /** 설정 (더보기 › 설정): account, 급식 알림, 앱 잠금, links and version. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -230,6 +230,11 @@ fun SettingsScreen() {
             Section(tr("정보"))
             KrdsCard(padding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
                 SettingRow(tr("웹사이트에서 보기"), Config.HOST, onClick = { uri.openUri(Config.BASE_URL) })
+                Hairline()
+                SettingRow(tr("개인정보처리방침"), onClick = { uri.openUri(Config.BASE_URL + "/privacy") })
+                Hairline()
+                // 스토어 계정 삭제 정책: 앱 안에서 삭제 요청으로 가는 길 (웹에서 로그인한 뒤 요청해요).
+                SettingRow(tr("계정·데이터 삭제 요청"), tr("웹에서 요청"), onClick = { uri.openUri(Config.BASE_URL + "/account-deletion") })
                 Hairline()
                 SettingRow("버전", "$APP_VERSION · $platformName")
             }

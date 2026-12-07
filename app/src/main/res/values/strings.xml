@@ -78,6 +78,9 @@
     <string name="logout">로그아웃하기</string>
     <string name="logged_out">로그아웃했어요.</string>
     <string name="open_website">웹사이트에서 보기</string>
+    <string name="settings_privacy">개인정보처리방침</string>
+    <string name="settings_delete_account">계정·데이터 삭제 요청</string>
+    <string name="settings_delete_account_desc">웹사이트에서 로그인한 뒤 요청할 수 있어요</string>
     <string name="version_label">버전 %1$s</string>
 
     <!-- Share / upload -->

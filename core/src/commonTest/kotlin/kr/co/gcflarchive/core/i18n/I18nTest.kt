@@ -2,11 +2,16 @@ package kr.co.gcflarchive.core.i18n
 
 import kr.co.gcflarchive.core.school.ClassRef
 import kr.co.gcflarchive.core.school.teacherLabel
+import com.russhwolf.settings.MapSettings
 import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class I18nTest {
+    @BeforeTest
+    fun memory() { I18n.store = MapSettings() }
+
     @AfterTest
     fun back() = I18n.useForTest(I18n.DEFAULT, emptyMap())
 
@@ -38,6 +43,9 @@ class I18nTest {
 }
 
 class I18nDatesTest {
+    @BeforeTest
+    fun memory() { I18n.store = MapSettings() }
+
     @AfterTest
     fun back() = I18n.useForTest(I18n.DEFAULT, emptyMap())
 
