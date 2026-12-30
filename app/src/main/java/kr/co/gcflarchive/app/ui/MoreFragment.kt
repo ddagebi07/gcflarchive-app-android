@@ -45,9 +45,9 @@ class MoreFragment : Fragment() {
         fun start(intent: Intent) = startActivity(intent)
         fun tab(name: String) = (activity as? MainActivity)?.selectTab(name)
 
-        section(R.string.more_section_community, listOf(
+        section(R.string.more_section_community, listOfNotNull(
             Entry(R.drawable.ic_event, R.string.school_title) { start(kr.co.gcflarchive.student.school.SchoolActivity.intent(ctx)) },
-            Entry(R.drawable.ic_forum, R.string.more_community) { start(CommunityActivity.intent(ctx)) },
+            Entry(R.drawable.ic_forum, R.string.more_community) { start(CommunityActivity.intent(ctx)) }.takeIf { kr.co.gcflarchive.core.Config.COMMUNITY_ENABLED },
             Entry(R.drawable.ic_assignment, R.string.survey_title) { start(kr.co.gcflarchive.app.survey.SurveyListActivity.intent(ctx)) },
             Entry(R.drawable.ic_notice, R.string.link_notice) { start(Intent(ctx, NoticeListActivity::class.java)) },
         ))

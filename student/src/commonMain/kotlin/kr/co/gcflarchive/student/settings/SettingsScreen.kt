@@ -68,7 +68,7 @@ import kr.co.gcflarchive.student.ui.tr
 import kr.co.gcflarchive.student.ui.ThemeMode
 import kr.co.gcflarchive.core.prefs.AppPrefs
 
-const val APP_VERSION = "1.0.28"  // gradle.properties의 gcflVersion과 같게
+const val APP_VERSION = "1.0.29"  // gradle.properties의 gcflVersion과 같게
 
 /** 설정 (더보기 › 설정): account, 급식 알림, 앱 잠금, links and version. */
 @OptIn(ExperimentalMaterial3Api::class)

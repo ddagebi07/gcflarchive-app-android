@@ -64,9 +64,9 @@ fun MoreScreen() {
     val app = LocalApp.current
     val uri = LocalUriHandler.current
     val sections = listOf(
-        tr("소통") to listOf(
+        tr("소통") to listOfNotNull(
             Entry(Icons.Filled.Event, tr("학교생활"), tr("시간표 · 연락 · 질문")) { app.push(Route.School()) },
-            Entry(Icons.Filled.Forum, tr("커뮤니티")) { app.push(Route.Community) },
+            Entry(Icons.Filled.Forum, tr("커뮤니티")) { app.push(Route.Community) }.takeIf { kr.co.gcflarchive.core.Config.COMMUNITY_ENABLED },
             Entry(Icons.Filled.Assignment, tr("설문조사")) { app.push(Route.Surveys) },
             Entry(Icons.Filled.Notifications, tr("공지")) { app.push(Route.Notices) },
         ),

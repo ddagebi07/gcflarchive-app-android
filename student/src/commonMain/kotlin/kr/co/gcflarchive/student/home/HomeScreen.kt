@@ -100,6 +100,7 @@ fun HomeScreen() {
         }
     }
     LaunchedEffect(app.sessionVersion, app.contentVersion) {
+        if (!kr.co.gcflarchive.core.Config.COMMUNITY_ENABLED) return@LaunchedEffect
         recent = runCatching { app.services.community.recent(3) }
     }
 
@@ -176,7 +177,7 @@ fun HomeScreen() {
                 }
             }
 
-            CommunityCard(recent, onOpen = { app.push(Route.Community) }, onPost = { app.push(Route.CommunityPost(it)) })
+            if (kr.co.gcflarchive.core.Config.COMMUNITY_ENABLED) CommunityCard(recent, onOpen = { app.push(Route.Community) }, onPost = { app.push(Route.CommunityPost(it)) })
 
             // 극플드라이브 업로드 배너: 잠시 숨김 (주석을 풀면 다시 보여요)
             // Column(

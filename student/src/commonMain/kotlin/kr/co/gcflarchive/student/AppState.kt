@@ -190,7 +190,7 @@ class AppState(val services: Services, private val scope: CoroutineScope) {
             }
             "/school" -> query["target"]?.let { openSchoolTarget(decodeQuery(it), kr.co.gcflarchive.core.school.SchoolRole.OTHER) }
                 ?: push(Route.School(query["tab"]?.uppercase() ?: "TIMETABLE"))
-            "/community" -> push(Route.Community)
+            "/community" -> if (kr.co.gcflarchive.core.Config.COMMUNITY_ENABLED) push(Route.Community)
             "/survey", "/surveys" -> query["id"]?.toIntOrNull()?.let { push(Route.Survey(it)) } ?: push(Route.Surveys)
             "/meal" -> { stack.clear(); tab = Tab.MEAL }
             "/share" -> { stack.clear(); tab = Tab.DRIVE }

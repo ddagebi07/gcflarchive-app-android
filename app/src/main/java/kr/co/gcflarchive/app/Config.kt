@@ -72,7 +72,7 @@ object NativePages {
                 kr.co.gcflarchive.app.notice.NoticeDetailActivity.intent(context, it)
             }
             "/notice" -> kr.co.gcflarchive.app.notice.NoticeListActivity::class.java
-            "/community" -> kr.co.gcflarchive.app.community.CommunityActivity::class.java
+            "/community" -> if (kr.co.gcflarchive.core.Config.COMMUNITY_ENABLED) kr.co.gcflarchive.app.community.CommunityActivity::class.java else return null
             "/survey", "/surveys" -> return uri.getQueryParameter("id")?.toIntOrNull()
                 ?.let { kr.co.gcflarchive.app.survey.SurveyActivity.intent(context, it) }
                 ?: kr.co.gcflarchive.app.survey.SurveyListActivity.intent(context)
